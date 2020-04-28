@@ -1,15 +1,21 @@
 %global qt_module qtserialbus
 
+%global build_tests 1
+
 Summary: Qt5 - SerialPort component
 Name:    qt5-%{qt_module}
-Version: 5.11.1
-Release: 2%{?dist}
+Version: 5.12.5
+Release: 1%{?dist}
 
 # See LGPL_EXCEPTIONS.txt, LICENSE.GPL3, respectively, for exception details
 License: LGPLv2 with exceptions or GPLv3 with exceptions
 Url:     http://www.qt.io
 %global majmin %(echo %{version} | cut -d. -f1-2)
 Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submodules/%{qt_module}-everywhere-src-%{version}.tar.xz
+
+## upstreamable patches
+# workaround FTBFS against kernel-header-5.2.0+
+Patch100: qtserialbus-everywhere-src-5.12.3-SIOCGSTAMP.patch
 
 BuildRequires: qt5-qtbase-devel >= %{version}
 BuildRequires: qt5-qtbase-private-devel
@@ -18,8 +24,8 @@ BuildRequires: qt5-qtbase-private-devel
 BuildRequires: qt5-qtserialport-devel >= %{version}
 
 %description
-Qt Serial Port provides the basic functionality, which includes configuring,
-I/O operations, getting and setting the control signals of the RS-232 pinouts.
+Qt Serial Bus (API) provides classes and functions to access the various
+industrial serial buses and protocols, such as CAN, ModBus, and others.
 
 %package devel
 Summary: Development files for %{name}
@@ -34,23 +40,46 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %description examples
 %{summary}.
 
+%if 0%{?build_tests}
+%package tests
+Summary: Unit tests for %{name}
+Requires: %{name}%{?_isa} = %{version}-%{release}
+
+%description tests
+%{summary}.
+%endif
+
 
 %prep
 %autosetup -n %{qt_module}-everywhere-src-%{version} -p1
 
 
 %build
-mkdir %{_target_platform}
-pushd %{_target_platform}
-%{qmake_qt5} .. \
+%{qmake_qt5} \
   %{?_qt5_examplesdir:CONFIG+=qt_example_installs}
 
 %make_build
 
+%if 0%{?build_tests}
+make sub-tests %{?_smp_mflags} -k ||:
+%endif
+
 
 %install
-make install INSTALL_ROOT=%{buildroot} -C %{_target_platform}
+make install INSTALL_ROOT=%{buildroot}
 
+%if 0%{?build_tests}
+# Install tests for gating
+mkdir -p %{buildroot}%{_qt5_libdir}/qt5
+find ./tests -not -path '*/\.*' -type d | while read LINE
+do
+    mkdir -p "%{buildroot}%{_qt5_libdir}/qt5/$LINE"
+done
+find ./tests -not -path '*/\.*' -not -name '*.h' -not -name '*.cpp' -not -name '*.pro' -not -name 'uic_wrapper.sh' -not -name 'Makefile' -not -name 'target_wrapper.sh' -type f | while read LINE
+do
+    cp -r --parents "$LINE" %{buildroot}%{_qt5_libdir}/qt5/
+done
+%endif
 
 %ldconfig_scriptlets
 
@@ -67,7 +96,7 @@ make install INSTALL_ROOT=%{buildroot} -C %{_target_platform}
 %dir %{_qt5_libdir}/cmake/Qt5SerialBus/
 %{_qt5_libdir}/cmake/Qt5SerialBus
 %{_qt5_libdir}/pkgconfig/Qt5SerialBus.pc
-%{_qt5_prefix}/mkspecs/modules/*
+%{_qt5_archdatadir}/mkspecs/modules/*
 %exclude %{_qt5_libdir}/libQt5SerialBus.la
 
 # no examples, yet
@@ -76,8 +105,17 @@ make install INSTALL_ROOT=%{buildroot} -C %{_target_platform}
 %{_qt5_examplesdir}/
 %endif
 
+%if 0%{?build_tests}
+%files tests
+%{_qt5_libdir}/qt5/tests
+%endif
+
 
 %changelog
+* Mon Nov 18 2019 Jan Grulich <jgrulich@redhat.com> - 5.12.5-1
+- 5.12.5
+  Resolves: bz#1733149
+
 * Mon Dec 10 2018 Jan Grulich <jgrulich@redhat.com> - 5.11.1-2
 - Rebuild to fix CET notes
   Resolves: bz#1657223
