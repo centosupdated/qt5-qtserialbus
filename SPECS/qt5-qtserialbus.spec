@@ -2,9 +2,9 @@
 
 %global build_tests 1
 
-Summary: Qt5 - SerialPort component
+Summary: Qt5 - SerialBus component
 Name:    qt5-%{qt_module}
-Version: 5.12.5
+Version: 5.15.2
 Release: 1%{?dist}
 
 # See LGPL_EXCEPTIONS.txt, LICENSE.GPL3, respectively, for exception details
@@ -112,6 +112,10 @@ done
 
 
 %changelog
+* Mon Apr 05 2021 Jan Grulich <jgrulich@redhat.com> - 5.15.2-1
+- 5.15.2
+  Resolves: bz#1930053
+
 * Mon Nov 18 2019 Jan Grulich <jgrulich@redhat.com> - 5.12.5-1
 - 5.12.5
   Resolves: bz#1733149
