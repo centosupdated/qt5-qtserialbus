@@ -5,7 +5,7 @@
 Summary: Qt5 - SerialBus component
 Name:    qt5-%{qt_module}
 Version: 5.15.2
-Release: 2%{?dist}
+Release: 3%{?dist}
 
 # See LGPL_EXCEPTIONS.txt, LICENSE.GPL3, respectively, for exception details
 License: LGPLv2 with exceptions or GPLv3 with exceptions
@@ -112,6 +112,10 @@ done
 
 
 %changelog
+* Tue Aug 24 2021 Jan Grulich <jgrulich@redhat.com> - 5.15.2-3
+- Rebuild to include -devel subpkg into RHEL 8 repositories
+  Resolves: bz#1995639
+
 * Wed Apr 28 2021 Jan Grulich <jgrulich@redhat.com> - 5.15.2-2
 - Rebuild (binutils)
   Resolves: bz#1930053
