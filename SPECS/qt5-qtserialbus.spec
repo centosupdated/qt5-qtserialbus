@@ -2,10 +2,10 @@
 
 %global build_tests 1
 
-Summary: Qt5 - SerialPort component
+Summary: Qt5 - SerialBus component
 Name:    qt5-%{qt_module}
-Version: 5.12.5
-Release: 1%{?dist}
+Version: 5.15.2
+Release: 3%{?dist}
 
 # See LGPL_EXCEPTIONS.txt, LICENSE.GPL3, respectively, for exception details
 License: LGPLv2 with exceptions or GPLv3 with exceptions
@@ -112,6 +112,18 @@ done
 
 
 %changelog
+* Tue Aug 24 2021 Jan Grulich <jgrulich@redhat.com> - 5.15.2-3
+- Rebuild to include -devel subpkg into RHEL 8 repositories
+  Resolves: bz#1995639
+
+* Wed Apr 28 2021 Jan Grulich <jgrulich@redhat.com> - 5.15.2-2
+- Rebuild (binutils)
+  Resolves: bz#1930053
+
+* Mon Apr 05 2021 Jan Grulich <jgrulich@redhat.com> - 5.15.2-1
+- 5.15.2
+  Resolves: bz#1930053
+
 * Mon Nov 18 2019 Jan Grulich <jgrulich@redhat.com> - 5.12.5-1
 - 5.12.5
   Resolves: bz#1733149
