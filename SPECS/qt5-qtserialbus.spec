@@ -5,7 +5,7 @@
 Summary: Qt5 - SerialBus component
 Name:    qt5-%{qt_module}
 Version: 5.15.2
-Release: 7%{?dist}
+Release: 8%{?dist}
 
 # See LGPL_EXCEPTIONS.txt, LICENSE.GPL3, respectively, for exception details
 License: LGPLv2 with exceptions or GPLv3 with exceptions
@@ -101,6 +101,10 @@ make install INSTALL_ROOT=%{buildroot}
 %endif
 
 %changelog
+* Fri Dec 17 2021 Jan Grulich <jgrulich@redhat.com> - 5.15.2-8
+- Rebuild to include -devel subpkg in AppStream
+  Resolves: bz#2028567
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 5.15.2-7
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
