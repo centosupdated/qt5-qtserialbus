@@ -4,14 +4,14 @@
 
 Summary: Qt5 - SerialBus component
 Name:    qt5-%{qt_module}
-Version: 5.15.2
-Release: 3%{?dist}
+Version: 5.15.3
+Release: 1%{?dist}
 
 # See LGPL_EXCEPTIONS.txt, LICENSE.GPL3, respectively, for exception details
 License: LGPLv2 with exceptions or GPLv3 with exceptions
 Url:     http://www.qt.io
 %global majmin %(echo %{version} | cut -d. -f1-2)
-Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submodules/%{qt_module}-everywhere-src-%{version}.tar.xz
+Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submodules/%{qt_module}-everywhere-opensource-src-%{version}.tar.xz
 
 ## upstreamable patches
 # workaround FTBFS against kernel-header-5.2.0+
@@ -112,6 +112,10 @@ done
 
 
 %changelog
+* Mon Mar 28 2022 Jan Grulich <jgrulich@redhat.com> - 5.15.3-1
+- 5.15.3
+  Resolves: bz#2061402
+
 * Tue Aug 24 2021 Jan Grulich <jgrulich@redhat.com> - 5.15.2-3
 - Rebuild to include -devel subpkg into RHEL 8 repositories
   Resolves: bz#1995639
